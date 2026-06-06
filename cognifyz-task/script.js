@@ -231,3 +231,29 @@ document.getElementById("contact-form").addEventListener("submit", function(e){
     console.log(error);
   });
 });
+const texts = [
+  "Software Developer",
+  "Web Developer",
+  "Problem Solver",
+  "CSE Student"
+];
+
+let count = 0;
+let index = 0;
+
+function type() {
+  let currentText = texts[count];
+  let letter = currentText.slice(0, ++index);
+
+  document.getElementById("typing").textContent = letter;
+
+  if (letter.length === currentText.length) {
+    count = (count + 1) % texts.length;
+    index = 0;
+    setTimeout(type, 1200);
+  } else {
+    setTimeout(type, 100);
+  }
+}
+
+type();
